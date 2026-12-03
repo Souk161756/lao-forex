@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -6,26 +7,26 @@ import MarketCards from "./MarketCards";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#070B16]">
+    <section className="relative overflow-hidden bg-[#111111]">
 
-      {/* Background */}
-      <div className="absolute inset-0">
+      {/* LUXURY BACKGROUND */}
+      <div className="absolute inset-0 pointer-events-none">
 
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,#1E293B_0%,transparent_45%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(200,169,107,0.10),transparent_45%)]" />
 
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,#172554_0%,transparent_45%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(200,169,107,0.06),transparent_45%)]" />
 
         <div
-          className="absolute -left-44 top-0 h-[650px] w-[650px] rounded-full blur-[170px]"
+          className="absolute -left-44 top-0 h-[650px] w-[650px] rounded-full blur-[180px]"
           style={{
-            background: "rgba(250,204,21,.10)",
+            background: "rgba(200,169,107,0.07)",
           }}
         />
 
         <div
-          className="absolute right-[-150px] top-28 h-[650px] w-[650px] rounded-full blur-[170px]"
+          className="absolute right-[-150px] top-28 h-[650px] w-[650px] rounded-full blur-[180px]"
           style={{
-            background: "rgba(37,99,235,.12)",
+            background: "rgba(230,211,163,0.05)",
           }}
         />
 
@@ -33,10 +34,10 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 pt-20 pb-20">
 
-        {/* Live Market */}
-        <div className="mb-10 overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl">
+        {/* LIVE MARKET TICKER */}
+        <div className="mb-10 overflow-hidden rounded-2xl border border-[#C8A96B]/20 bg-[#1B1B1B]/80 backdrop-blur-xl">
 
-          <div className="flex whitespace-nowrap py-3 animate-[ticker_30s_linear_infinite]">
+          <div className="flex whitespace-nowrap py-4 animate-[ticker_30s_linear_infinite]">
 
             {[
               "🥇 XAU/USD 3,352.84 ▲0.62%",
@@ -54,40 +55,48 @@ export default function Hero() {
             ].map((item, i) => (
               <div
                 key={i}
-                className="mx-10 text-sm font-semibold text-white"
+                className="mx-10 text-sm font-semibold text-[#E6D3A3]"
               >
                 {item}
               </div>
             ))}
 
           </div>
-
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] items-start">
-          {/* LEFT */}
+        <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+
+          {/* LEFT CONTENT */}
           <div>
 
-            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-yellow-500/20 bg-yellow-500/10 px-6 py-3">
+            {/* COMMUNITY BADGE */}
+            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#C8A96B]/30 bg-[#C8A96B]/10 px-6 py-3">
 
-              <span className="h-3 w-3 animate-pulse rounded-full bg-green-400" />
+              <span className="h-3 w-3 animate-pulse rounded-full bg-[#C8A96B]" />
 
-              <span className="font-bold text-yellow-400">
+              <span className="font-bold text-[#E6D3A3]">
                 ຊຸມຊົນນັກເທຣດຄົນລາວ
               </span>
 
             </div>
 
-            <h1 className="text-6xl font-black leading-tight text-white lg:text-7xl">
-  ເທຣດ{" "}
-  <span className="bg-gradient-to-r from-yellow-300 via-orange-400 to-yellow-500 bg-clip-text text-transparent">
-    Forex
-  </span>
-  <br />
-  ຢ່າງມືອາຊີບ
-</h1>
+            {/* MAIN HEADING */}
+            <h1 className="text-5xl font-black leading-tight text-[#F5F2EB] lg:text-7xl">
 
-            <p className="mt-8 max-w-xl text-xl leading-10 text-gray-300">
+              ເທຣດ{" "}
+
+              <span className="bg-gradient-to-r from-[#E6D3A3] via-[#C8A96B] to-[#A9874E] bg-clip-text text-transparent">
+                Forex
+              </span>
+
+              <br />
+
+              ຢ່າງມືອາຊີບ
+
+            </h1>
+
+            {/* DESCRIPTION */}
+            <p className="mt-8 max-w-xl text-lg leading-10 text-[#B8B2A6]">
 
               LaoForex ລວບລວມ Broker ຊັ້ນນຳ,
               Cashback,
@@ -99,16 +108,17 @@ export default function Hero() {
 
             </p>
 
+            {/* BUTTONS */}
             <div className="mt-10 flex flex-wrap gap-5">
 
               <a
                 href="#brokers"
-                className="rounded-2xl px-10 py-5 font-bold text-black transition hover:scale-105"
+                className="rounded-xl px-9 py-4 font-bold text-[#111111] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_35px_rgba(200,169,107,0.25)]"
                 style={{
                   background:
-                    "linear-gradient(135deg,#FFD54A,#F59E0B)",
+                    "linear-gradient(135deg,#E6D3A3,#C8A96B)",
                   boxShadow:
-                    "0 20px 50px rgba(250,204,21,.35)",
+                    "0 10px 35px rgba(200,169,107,0.18)",
                 }}
               >
                 🚀 ເລີ່ມເທຣດ
@@ -116,48 +126,47 @@ export default function Hero() {
 
               <a
                 href="/blog"
-                className="rounded-2xl border border-white/10 bg-white/5 px-10 py-5 font-bold text-white transition hover:bg-white/10"
+                className="rounded-xl border border-[#C8A96B]/30 bg-[#1B1B1B] px-9 py-4 font-bold text-[#E6D3A3] transition duration-300 hover:-translate-y-1 hover:border-[#C8A96B] hover:bg-[#25221C]"
               >
                 📚 ຮຽນ Forex
               </a>
 
             </div>
 
-            {/* Statistics */}
+            {/* STATISTICS */}
+            <div className="mt-14 grid grid-cols-3 gap-3 sm:gap-5">
 
-            <div className="mt-14 grid grid-cols-3 gap-5">
+              <div className="rounded-2xl border border-[#C8A96B]/20 bg-[#1B1B1B] p-4 sm:p-6 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-[#C8A96B]/60">
 
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition hover:-translate-y-2 hover:border-yellow-400">
-
-                <div className="text-5xl font-black text-yellow-400">
+                <div className="text-3xl font-black text-[#C8A96B] sm:text-4xl">
                   20K+
                 </div>
 
-                <div className="mt-2 text-gray-400">
+                <div className="mt-2 text-sm text-[#A5A197]">
                   ນັກເທຣດ
                 </div>
 
               </div>
 
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition hover:-translate-y-2 hover:border-yellow-400">
+              <div className="rounded-2xl border border-[#C8A96B]/20 bg-[#1B1B1B] p-4 sm:p-6 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-[#C8A96B]/60">
 
-                <div className="text-5xl font-black text-yellow-400">
+                <div className="text-3xl font-black text-[#C8A96B] sm:text-4xl">
                   $2M+
                 </div>
 
-                <div className="mt-2 text-gray-400">
+                <div className="mt-2 text-sm text-[#A5A197]">
                   Cashback
                 </div>
 
               </div>
 
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition hover:-translate-y-2 hover:border-yellow-400">
+              <div className="rounded-2xl border border-[#C8A96B]/20 bg-[#1B1B1B] p-4 sm:p-6 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-[#C8A96B]/60">
 
-                <div className="text-5xl font-black text-yellow-400">
+                <div className="text-3xl font-black text-[#C8A96B] sm:text-4xl">
                   24/7
                 </div>
 
-                <div className="mt-2 text-gray-400">
+                <div className="mt-2 text-sm text-[#A5A197]">
                   ບໍລິການ
                 </div>
 
@@ -167,35 +176,35 @@ export default function Hero() {
 
           </div>
 
-          {/* RIGHT */}
+          {/* RIGHT CONTENT */}
+          <div>
+
+            {/* MARKET CARDS */}
+            <div className="mb-6">
+              <MarketCards />
+            </div>
+
+            {/* TRADING DASHBOARD */}
+            <div className="hero-card hero-glow overflow-hidden rounded-[28px] border border-[#C8A96B]/25 bg-[#1B1B1B] shadow-2xl transition-all duration-500 hover:border-[#C8A96B]/50">
+
+              {/* DASHBOARD HEADER */}
+              <div className="flex items-center justify-between border-b border-[#C8A96B]/15 px-7 py-5">
+
                 <div>
 
-            {/* Market Cards */}
-
-<div className="mb-6">
-  <MarketCards />
-</div>
-            {/* Dashboard */}
-            <div className="hero-card hero-glow overflow-hidden rounded-[32px] border border-white/10 bg-white/5 backdrop-blur-2xl shadow-2xl transition-all duration-500 hover:scale-[1.01]">
-
-              {/* Header */}
-              <div className="flex items-center justify-between border-b border-white/10 px-7 py-5">
-
-                <div>
-
-                  <p className="text-sm text-gray-400">
+                  <p className="text-sm text-[#A5A197]">
                     ຕະຫຼາດສົດ
                   </p>
 
-                  <h2 className="text-3xl font-black text-white">
+                  <h2 className="text-3xl font-black text-[#F5F2EB]">
                     XAU/USD
                   </h2>
 
                 </div>
 
-                <div className="rounded-full bg-green-500/15 px-5 py-2">
+                <div className="rounded-full border border-[#C8A96B]/20 bg-[#C8A96B]/10 px-5 py-2">
 
-                  <span className="font-bold text-green-400">
+                  <span className="font-bold text-[#C8A96B]">
                     ● LIVE
                   </span>
 
@@ -203,10 +212,10 @@ export default function Hero() {
 
               </div>
 
-              {/* TradingView */}
+              {/* TRADINGVIEW */}
               <div className="p-4">
 
-                <div className="overflow-hidden rounded-2xl border border-white/10 transition-all duration-300 hover:border-yellow-400">
+                <div className="overflow-hidden rounded-2xl border border-[#C8A96B]/20 transition-all duration-300 hover:border-[#C8A96B]/60">
 
                   <TradingViewGold />
 
@@ -214,40 +223,40 @@ export default function Hero() {
 
               </div>
 
-              {/* Market Info */}
-              <div className="grid grid-cols-3 gap-4 px-4 pb-4">
+              {/* MARKET INFORMATION */}
+              <div className="grid grid-cols-3 gap-3 px-4 pb-4">
 
-                <div className="rounded-2xl border border-white/10 bg-[#101828] p-5">
+                <div className="rounded-2xl border border-[#C8A96B]/15 bg-[#25221C] p-4 sm:p-5">
 
-                  <div className="text-xs uppercase tracking-wider text-gray-400">
+                  <div className="text-xs uppercase tracking-wider text-[#A5A197]">
                     ສະຖານະ
                   </div>
 
-                  <div className="mt-3 text-2xl font-black text-green-400">
+                  <div className="mt-3 text-xl font-black text-[#C8A96B] sm:text-2xl">
                     ເປີດ
                   </div>
 
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-[#101828] p-5">
+                <div className="rounded-2xl border border-[#C8A96B]/15 bg-[#25221C] p-4 sm:p-5">
 
-                  <div className="text-xs uppercase tracking-wider text-gray-400">
+                  <div className="text-xs uppercase tracking-wider text-[#A5A197]">
                     Session
                   </div>
 
-                  <div className="mt-3 text-2xl font-black text-white">
+                  <div className="mt-3 text-xl font-black text-[#F5F2EB] sm:text-2xl">
                     London
                   </div>
 
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-[#101828] p-5">
+                <div className="rounded-2xl border border-[#C8A96B]/15 bg-[#25221C] p-4 sm:p-5">
 
-                  <div className="text-xs uppercase tracking-wider text-gray-400">
+                  <div className="text-xs uppercase tracking-wider text-[#A5A197]">
                     Trend
                   </div>
 
-                  <div className="mt-3 text-2xl font-black text-yellow-400">
+                  <div className="mt-3 text-xl font-black text-[#C8A96B] sm:text-2xl">
                     Bullish
                   </div>
 
@@ -255,10 +264,10 @@ export default function Hero() {
 
               </div>
 
-              {/* Broker */}
-              <div className="border-t border-white/10 px-6 py-5">
+              {/* RECOMMENDED BROKERS */}
+              <div className="border-t border-[#C8A96B]/15 px-6 py-5">
 
-                <div className="mb-4 text-gray-400">
+                <div className="mb-4 font-medium text-[#A5A197]">
                   ໂບຣກເກີແນະນຳ
                 </div>
 
@@ -273,7 +282,7 @@ export default function Hero() {
 
                     <div
                       key={broker.name}
-                      className="flex items-center justify-center rounded-xl border border-white/10 bg-white/5 p-3 transition-all duration-300 hover:-translate-y-1 hover:border-yellow-400"
+                      className="flex items-center justify-center rounded-xl border border-[#C8A96B]/15 bg-[#25221C] p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#C8A96B]/60"
                     >
 
                       <Image
@@ -295,11 +304,10 @@ export default function Hero() {
             </div>
 
           </div>
-                  </div>
-        {/* END GRID */}
+
+        </div>
 
       </div>
-      {/* END CONTAINER */}
 
     </section>
   );
