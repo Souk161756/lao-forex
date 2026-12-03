@@ -5,310 +5,163 @@ import Image from "next/image";
 import TradingViewGold from "./TradingViewGold";
 import MarketCards from "./MarketCards";
 
+const brokers = [
+  { name: "XM", image: "/brokers/xm.png" },
+  { name: "Exness", image: "/brokers/exness.png" },
+  { name: "IUX", image: "/brokers/iux.png" },
+  { name: "HFM", image: "/brokers/hfm.png" },
+];
+
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#111111]">
-
-      {/* LUXURY BACKGROUND */}
-      <div className="absolute inset-0 pointer-events-none">
-
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(200,169,107,0.10),transparent_45%)]" />
-
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(200,169,107,0.06),transparent_45%)]" />
-
-        <div
-          className="absolute -left-44 top-0 h-[650px] w-[650px] rounded-full blur-[180px]"
-          style={{
-            background: "rgba(200,169,107,0.07)",
-          }}
-        />
-
-        <div
-          className="absolute right-[-150px] top-28 h-[650px] w-[650px] rounded-full blur-[180px]"
-          style={{
-            background: "rgba(230,211,163,0.05)",
-          }}
-        />
-
+    <section className="relative isolate overflow-hidden bg-[#090909] text-white">
+      {/* Luxury background */}
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute left-[-180px] top-[-180px] h-[500px] w-[500px] rounded-full bg-[#C8A96B]/10 blur-[150px]" />
+        <div className="absolute right-[-160px] top-[250px] h-[500px] w-[500px] rounded-full bg-[#C8A96B]/[0.07] blur-[160px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.025),transparent_35%)]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-20 pb-20">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
 
-        {/* LIVE MARKET TICKER */}
-        <div className="mb-10 overflow-hidden rounded-2xl border border-[#C8A96B]/20 bg-[#1B1B1B]/80 backdrop-blur-xl">
-
-          <div className="flex whitespace-nowrap py-4 animate-[ticker_30s_linear_infinite]">
-
-            {[
-              "🥇 XAU/USD 3,352.84 ▲0.62%",
-              "₿ BTC/USD 114,250 ▲1.25%",
-              "💶 EUR/USD 1.1745 ▲0.08%",
-              "🛢️ OIL 71.82 ▼0.42%",
-              "🇺🇸 DXY 98.35 ▼0.18%",
-              "🥈 SILVER 38.12 ▲0.55%",
-              "🥇 XAU/USD 3,352.84 ▲0.62%",
-              "₿ BTC/USD 114,250 ▲1.25%",
-              "💶 EUR/USD 1.1745 ▲0.08%",
-              "🛢️ OIL 71.82 ▼0.42%",
-              "🇺🇸 DXY 98.35 ▼0.18%",
-              "🥈 SILVER 38.12 ▲0.55%",
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="mx-10 text-sm font-semibold text-[#E6D3A3]"
-              >
-                {item}
-              </div>
-            ))}
-
-          </div>
-        </div>
-
-        <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-
-          {/* LEFT CONTENT */}
-          <div>
-
-            {/* COMMUNITY BADGE */}
-            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#C8A96B]/30 bg-[#C8A96B]/10 px-6 py-3">
-
-              <span className="h-3 w-3 animate-pulse rounded-full bg-[#C8A96B]" />
-
-              <span className="font-bold text-[#E6D3A3]">
+          {/* LEFT: INTRODUCTION */}
+          <div className="max-w-2xl">
+            <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#C8A96B]/30 bg-[#C8A96B]/[0.08] px-5 py-2.5">
+              <span className="h-2 w-2 rounded-full bg-[#D9BC78] shadow-[0_0_12px_#D9BC78]" />
+              <span className="text-sm font-semibold tracking-wide text-[#E6D3A3]">
                 ຊຸມຊົນນັກເທຣດຄົນລາວ
               </span>
-
             </div>
 
-            {/* MAIN HEADING */}
-            <h1 className="text-5xl font-black leading-tight text-[#F5F2EB] lg:text-7xl">
-
-              ເທຣດ{" "}
-
-              <span className="bg-gradient-to-r from-[#E6D3A3] via-[#C8A96B] to-[#A9874E] bg-clip-text text-transparent">
-                Forex
-              </span>
-
-              <br />
-
-              ຢ່າງມືອາຊີບ
-
-            </h1>
-
-            {/* DESCRIPTION */}
-            <p className="mt-8 max-w-xl text-lg leading-10 text-[#B8B2A6]">
-
-              LaoForex ລວບລວມ Broker ຊັ້ນນຳ,
-              Cashback,
-              Bonus,
-              ຂ່າວ Forex,
-              ບົດຮຽນ
-              ແລະເຄື່ອງມືການເທຣດ
-              ສຳລັບຄົນລາວໃນບ່ອນດຽວ.
-
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-[#C8A96B]">
+              Your Trading. Your Advantage.
             </p>
 
-            {/* BUTTONS */}
-            <div className="mt-10 flex flex-wrap gap-5">
+            <h1 className="text-4xl font-black leading-[1.25] tracking-tight text-[#F5F2EB] sm:text-5xl lg:text-6xl xl:text-7xl">
+              ເທຣດ Forex
+              <span className="mt-2 block bg-gradient-to-r from-[#F0DDAA] via-[#C8A96B] to-[#9E7B43] bg-clip-text text-transparent">
+                ຢ່າງມືອາຊີບ
+              </span>
+            </h1>
 
+            <p className="mt-7 max-w-xl text-base leading-8 text-[#AAA69D] sm:text-lg">
+              LaoForex ແຫຼ່ງລວບລວມຂໍ້ມູນ Broker,
+              Cashback, Bonus, ຂ່າວ Forex, ບົດຮຽນ
+              ແລະເຄື່ອງມືການເທຣດ ສຳລັບຄົນລາວໃນບ່ອນດຽວ.
+            </p>
+
+            <div className="mt-9 flex flex-wrap gap-4">
               <a
                 href="#brokers"
-                className="rounded-xl px-9 py-4 font-bold text-[#111111] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_35px_rgba(200,169,107,0.25)]"
-                style={{
-                  background:
-                    "linear-gradient(135deg,#E6D3A3,#C8A96B)",
-                  boxShadow:
-                    "0 10px 35px rgba(200,169,107,0.18)",
-                }}
+                className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#E6D3A3] to-[#B89555] px-7 py-4 font-bold text-[#17130B] shadow-[0_8px_28px_rgba(200,169,107,0.18)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_35px_rgba(200,169,107,0.3)]"
               >
-                🚀 ເລີ່ມເທຣດ
+                ເບິ່ງ Broker ແນະນຳ
+                <span className="ml-2">→</span>
               </a>
 
               <a
                 href="/blog"
-                className="rounded-xl border border-[#C8A96B]/30 bg-[#1B1B1B] px-9 py-4 font-bold text-[#E6D3A3] transition duration-300 hover:-translate-y-1 hover:border-[#C8A96B] hover:bg-[#25221C]"
+                className="inline-flex items-center justify-center rounded-xl border border-[#C8A96B]/35 bg-white/[0.025] px-7 py-4 font-semibold text-[#E6D3A3] transition duration-300 hover:-translate-y-1 hover:border-[#C8A96B] hover:bg-[#C8A96B]/[0.08]"
               >
-                📚 ຮຽນ Forex
+                ຮຽນຮູ້ Forex
               </a>
-
             </div>
 
-            {/* STATISTICS */}
-            <div className="mt-14 grid grid-cols-3 gap-3 sm:gap-5">
-
-              <div className="rounded-2xl border border-[#C8A96B]/20 bg-[#1B1B1B] p-4 sm:p-6 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-[#C8A96B]/60">
-
-                <div className="text-3xl font-black text-[#C8A96B] sm:text-4xl">
-                  20K+
+            {/* TRUST / SERVICE POINTS */}
+            <div className="mt-12 grid grid-cols-3 border-t border-[#C8A96B]/20 pt-7">
+              <div className="pr-3">
+                <div className="text-lg font-bold text-[#E6D3A3] sm:text-xl">
+                  Broker
                 </div>
-
-                <div className="mt-2 text-sm text-[#A5A197]">
-                  ນັກເທຣດ
-                </div>
-
+                <p className="mt-1 text-xs leading-5 text-[#88847B] sm:text-sm">
+                  ປຽບທຽບໂບກເກີ
+                </p>
               </div>
 
-              <div className="rounded-2xl border border-[#C8A96B]/20 bg-[#1B1B1B] p-4 sm:p-6 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-[#C8A96B]/60">
-
-                <div className="text-3xl font-black text-[#C8A96B] sm:text-4xl">
-                  $2M+
-                </div>
-
-                <div className="mt-2 text-sm text-[#A5A197]">
+              <div className="border-x border-[#C8A96B]/20 px-3">
+                <div className="text-lg font-bold text-[#E6D3A3] sm:text-xl">
                   Cashback
                 </div>
-
+                <p className="mt-1 text-xs leading-5 text-[#88847B] sm:text-sm">
+                  ສິດປະໂຫຍດນັກເທຣດ
+                </p>
               </div>
 
-              <div className="rounded-2xl border border-[#C8A96B]/20 bg-[#1B1B1B] p-4 sm:p-6 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-[#C8A96B]/60">
-
-                <div className="text-3xl font-black text-[#C8A96B] sm:text-4xl">
-                  24/7
+              <div className="pl-3">
+                <div className="text-lg font-bold text-[#E6D3A3] sm:text-xl">
+                  Tools
                 </div>
-
-                <div className="mt-2 text-sm text-[#A5A197]">
-                  ບໍລິການ
-                </div>
-
+                <p className="mt-1 text-xs leading-5 text-[#88847B] sm:text-sm">
+                  ເຄື່ອງມືຄຳນວນ
+                </p>
               </div>
-
             </div>
-
           </div>
 
-          {/* RIGHT CONTENT */}
-          <div>
+          {/* RIGHT: MARKET DASHBOARD */}
+          <div className="min-w-0 space-y-5">
+            <MarketCards />
 
-            {/* MARKET CARDS */}
-            <div className="mb-6">
-              <MarketCards />
-            </div>
-
-            {/* TRADING DASHBOARD */}
-            <div className="hero-card hero-glow overflow-hidden rounded-[28px] border border-[#C8A96B]/25 bg-[#1B1B1B] shadow-2xl transition-all duration-500 hover:border-[#C8A96B]/50">
-
-              {/* DASHBOARD HEADER */}
-              <div className="flex items-center justify-between border-b border-[#C8A96B]/15 px-7 py-5">
-
+            <div className="overflow-hidden rounded-3xl border border-[#C8A96B]/25 bg-[#141414] shadow-[0_25px_80px_rgba(0,0,0,0.45)]">
+              <div className="flex items-center justify-between border-b border-[#C8A96B]/20 px-5 py-5 sm:px-7">
                 <div>
-
-                  <p className="text-sm text-[#A5A197]">
-                    ຕະຫຼາດສົດ
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A69B82]">
+                    Trading Chart
                   </p>
-
-                  <h2 className="text-3xl font-black text-[#F5F2EB]">
+                  <h2 className="mt-1 text-2xl font-black text-[#F5F2EB] sm:text-3xl">
                     XAU/USD
                   </h2>
-
+                  <p className="mt-1 text-xs text-[#77736B]">
+                    Gold Market · TradingView
+                  </p>
                 </div>
 
-                <div className="rounded-full border border-[#C8A96B]/20 bg-[#C8A96B]/10 px-5 py-2">
-
-                  <span className="font-bold text-[#C8A96B]">
-                    ● LIVE
+                <div className="rounded-full border border-[#C8A96B]/30 bg-[#C8A96B]/[0.08] px-4 py-2">
+                  <span className="text-xs font-bold tracking-wider text-[#D9BC78]">
+                    MARKET CHART
                   </span>
-
                 </div>
-
               </div>
 
-              {/* TRADINGVIEW */}
-              <div className="p-4">
-
-                <div className="overflow-hidden rounded-2xl border border-[#C8A96B]/20 transition-all duration-300 hover:border-[#C8A96B]/60">
-
+              <div className="p-3 sm:p-5">
+                <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0B0B]">
                   <TradingViewGold />
-
                 </div>
-
               </div>
 
-              {/* MARKET INFORMATION */}
-              <div className="grid grid-cols-3 gap-3 px-4 pb-4">
-
-                <div className="rounded-2xl border border-[#C8A96B]/15 bg-[#25221C] p-4 sm:p-5">
-
-                  <div className="text-xs uppercase tracking-wider text-[#A5A197]">
-                    ສະຖານະ
-                  </div>
-
-                  <div className="mt-3 text-xl font-black text-[#C8A96B] sm:text-2xl">
-                    ເປີດ
-                  </div>
-
+              <div className="border-t border-[#C8A96B]/15 px-5 py-5 sm:px-7">
+                <div className="mb-4 flex items-center justify-between">
+                  <p className="text-sm font-semibold text-[#D8D1C3]">
+                    Broker Partners
+                  </p>
+                  <span className="text-xs text-[#8E8779]">
+                    Explore brokers
+                  </span>
                 </div>
 
-                <div className="rounded-2xl border border-[#C8A96B]/15 bg-[#25221C] p-4 sm:p-5">
-
-                  <div className="text-xs uppercase tracking-wider text-[#A5A197]">
-                    Session
-                  </div>
-
-                  <div className="mt-3 text-xl font-black text-[#F5F2EB] sm:text-2xl">
-                    London
-                  </div>
-
-                </div>
-
-                <div className="rounded-2xl border border-[#C8A96B]/15 bg-[#25221C] p-4 sm:p-5">
-
-                  <div className="text-xs uppercase tracking-wider text-[#A5A197]">
-                    Trend
-                  </div>
-
-                  <div className="mt-3 text-xl font-black text-[#C8A96B] sm:text-2xl">
-                    Bullish
-                  </div>
-
-                </div>
-
-              </div>
-
-              {/* RECOMMENDED BROKERS */}
-              <div className="border-t border-[#C8A96B]/15 px-6 py-5">
-
-                <div className="mb-4 font-medium text-[#A5A197]">
-                  ໂບຣກເກີແນະນຳ
-                </div>
-
-                <div className="grid grid-cols-4 gap-3">
-
-                  {[
-                    { name: "XM", image: "/brokers/xm.png" },
-                    { name: "Exness", image: "/brokers/exness.png" },
-                    { name: "IUX", image: "/brokers/iux.png" },
-                    { name: "HFM", image: "/brokers/hfm.png" },
-                  ].map((broker) => (
-
+                <div className="grid grid-cols-4 gap-2 sm:gap-3">
+                  {brokers.map((broker) => (
                     <div
                       key={broker.name}
-                      className="flex items-center justify-center rounded-xl border border-[#C8A96B]/15 bg-[#25221C] p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#C8A96B]/60"
+                      className="flex h-14 items-center justify-center rounded-xl border border-[#C8A96B]/15 bg-[#1D1C19] px-2 transition duration-300 hover:border-[#C8A96B]/50 hover:bg-[#25221C]"
                     >
-
                       <Image
                         src={broker.image}
-                        alt={broker.name}
+                        alt={`${broker.name} broker logo`}
                         width={110}
                         height={40}
-                        className="h-8 w-auto object-contain"
+                        className="h-7 w-auto max-w-full object-contain"
                       />
-
                     </div>
-
                   ))}
-
                 </div>
-
               </div>
-
             </div>
-
           </div>
 
         </div>
-
       </div>
-
     </section>
   );
 }

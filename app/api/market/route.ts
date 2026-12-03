@@ -1,36 +1,81 @@
+
 import { NextResponse } from "next/server";
 
+const API_KEY = process.env.TWELVE_DATA_API_KEY;
+
+const SYMBOLS = [
+  { symbol: "XAU/USD", apiSymbol: "XAU/USD" },
+  { symbol: "BTC/USD", apiSymbol: "BTC/USD" },
+  { symbol: "EUR/USD", apiSymbol: "EUR/USD" },
+  { symbol: "GBP/USD", apiSymbol: "GBP/USD" },
+  { symbol: "USD/JPY", apiSymbol: "USD/JPY" },
+  { symbol: "OIL", apiSymbol: "WTI" },
+];
+
 export async function GET() {
-  return NextResponse.json([
-    {
-      symbol: "XAU/USD",
-      price: "4045.16",
-      change: "-1.42%",
-    },
-    {
-      symbol: "BTC/USD",
-      price: "118650",
-      change: "+2.10%",
-    },
-    {
-      symbol: "EUR/USD",
-      price: "1.1745",
-      change: "+0.21%",
-    },
-    {
-      symbol: "GBP/USD",
-      price: "1.3522",
-      change: "-0.08%",
-    },
-    {
-      symbol: "USD/JPY",
-      price: "148.26",
-      change: "+0.45%",
-    },
-    {
-      symbol: "OIL",
-      price: "69.42",
-      change: "+0.80%",
-    },
-  ]);
+  if (!API_KEY) {
+    return NextResponse.json(
+      { error: "Missing TWELVE_DATA_API_KEY" },
+      { status: 500 }
+    );
+  }
+
+  try {
+    const results = await Promise.all(
+      SYMBOLS.map(async (item) => {
+        const url = new URL("https://api.twelvedata.com/quote");
+        url.searchParams.set("symbol", item.apiSymbol);
+        url.searchParams.set("apikey", API_KEY);
+
+        const response = await fetch(url.toString(), {
+          cache: "no-store",
+        });
+
+        if (!response.ok) {
+          throw new Error(`Twelve Data request failed: ${item.symbol}`);
+        }
+
+        const data = await response.json();
+
+        if (data.status === "error" || !data.close) {
+          return {
+            symbol: item.symbol,
+            price: "Unavailable",
+            change: "—",
+            color: "text-gray-400",
+          };
+        }
+
+        const changeValue = Number(data.percent_change ?? 0);
+        const sign = changeValue > 0 ? "+" : "";
+
+        return {
+          symbol: item.symbol,
+          price: Number(data.close).toLocaleString("en-US", {
+            maximumFractionDigits: 5,
+          }),
+          change: `${sign}${changeValue.toFixed(2)}%`,
+          color:
+            changeValue > 0
+              ? "text-emerald-400"
+              : changeValue < 0
+              ? "text-rose-400"
+              : "text-gray-400",
+        };
+      })
+    );
+
+    return NextResponse.json(results, {
+      headers: {
+        "Cache-Control": "no-store, max-age=0",
+      },
+    });
+  } catch (error) {
+    console.error("Market API error:", error);
+
+    return NextResponse.json(
+      { error: "Unable to fetch market data" },
+      { status: 502 }
+    );
+  }
 }
