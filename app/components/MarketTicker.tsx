@@ -1,54 +1,103 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 
+type MarketItem = {
+  symbol: string;
+  price: string;
+  change: string;
+  color?: string;
+};
+
+const symbolNames: Record<string, string> = {
+  XAUUSD: "XAU/USD",
+  EURUSD: "EUR/USD",
+  BTCUSD: "BTC/USD",
+  USOIL: "OIL",
+};
+
 export default function MarketTicker() {
-  const [items, setItems] = useState([
-    { symbol: "XAU/USD", price: "4045.16", change: "-1.42%" },
-    { symbol: "BTC/USD", price: "118650", change: "+2.10%" },
-    { symbol: "EUR/USD", price: "1.1745", change: "+0.21%" },
-    { symbol: "GBP/USD", price: "1.3522", change: "-0.08%" },
-    { symbol: "USD/JPY", price: "148.26", change: "+0.45%" },
-    { symbol: "OIL", price: "69.42", change: "+0.80%" },
-  ]);
+  const [items, setItems] = useState<MarketItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
+    let active = true;
+
     async function load() {
       try {
-        const res = await fetch("/api/market");
+        const res = await fetch("/api/market", {
+          cache: "no-store",
+        });
+
+        if (!res.ok) throw new Error("Market API error");
+
         const data = await res.json();
-        setItems(data);
-      } catch {}
+
+        if (!Array.isArray(data)) {
+          throw new Error("Invalid market data");
+        }
+
+        if (active) {
+          setItems(data);
+          setError(false);
+        }
+      } catch {
+        if (active) setError(true);
+      } finally {
+        if (active) setLoading(false);
+      }
     }
 
     load();
 
     const timer = setInterval(load, 30000);
 
-    return () => clearInterval(timer);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
   }, []);
 
   return (
     <div className="overflow-hidden bg-[#0d1325] border-y border-white/10">
       <div className="animate-marquee whitespace-nowrap py-3">
-        {items.map((i) => (
-          <span key={i.symbol} className="mx-8 text-white font-semibold">
-            {i.symbol}
-            <span className="text-yellow-400 ml-2">
-              {i.price}
-            </span>
-
-            <span
-              className={`ml-2 ${
-                i.change.includes("-")
-                  ? "text-red-400"
-                  : "text-green-400"
-              }`}
-            >
-              {i.change}
-            </span>
+        {loading && items.length === 0 ? (
+          <span className="mx-8 text-white/60">
+            Loading live market prices...
           </span>
-        ))}
+        ) : error && items.length === 0 ? (
+          <span className="mx-8 text-red-400">
+            Market data temporarily unavailable
+          </span>
+        ) : (
+          items.map((item) => (
+            <span
+              key={item.symbol}
+              className="mx-8 text-white font-semibold"
+            >
+              {symbolNames[item.symbol] || item.symbol}
+
+              <span className="text-yellow-400 ml-2">
+                {item.price}
+              </span>
+
+              <span
+                className={`ml-2 ${
+                  item.color
+                    ? ""
+                    : item.change.includes("-")
+                    ? "text-red-400"
+                    : "text-green-400"
+                }`}
+                style={{ color: item.color || undefined }}
+              >
+                {item.change}
+              </span>
+            </span>
+          ))
+        )}
       </div>
     </div>
   );
