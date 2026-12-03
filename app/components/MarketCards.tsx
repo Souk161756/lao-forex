@@ -20,18 +20,13 @@ type ApiMarket = {
   color?: string;
 };
 
-const marketInfo: Record<
-  string,
-  { icon: string; name: string }
-> = {
+const marketInfo: Record<string, { icon: string; name: string }> = {
   "XAU/USD": { icon: "🥇", name: "Gold" },
-  XAUUSD: { icon: "🥇", name: "Gold" },
-  "EUR/USD": { icon: "💶", name: "Euro / US Dollar" },
-  EURUSD: { icon: "💶", name: "Euro / US Dollar" },
   "BTC/USD": { icon: "₿", name: "Bitcoin" },
-  BTCUSD: { icon: "₿", name: "Bitcoin" },
-  "USOIL": { icon: "🛢️", name: "Crude Oil" },
-  WTI: { icon: "🛢️", name: "Crude Oil" },
+  "EUR/USD": { icon: "💶", name: "Euro / US Dollar" },
+  "GBP/USD": { icon: "💷", name: "British Pound" },
+  "USD/JPY": { icon: "💴", name: "US Dollar / Yen" },
+  OIL: { icon: "🛢️", name: "Crude Oil" },
 };
 
 export default function MarketCards() {
@@ -49,7 +44,7 @@ export default function MarketCards() {
         });
 
         if (!res.ok) {
-          throw new Error("Failed to fetch market prices");
+          throw new Error("Market API request failed");
         }
 
         const data: ApiMarket[] = await res.json();
@@ -58,22 +53,24 @@ export default function MarketCards() {
           throw new Error("Invalid market data");
         }
 
-        const formatted = data.map((item) => {
-          const symbol = item.symbol ?? "";
-          const info = marketInfo[symbol] ?? {
-            icon: "📊",
-            name: symbol,
-          };
+        const formatted: Market[] = data
+          .filter((item) => item.symbol)
+          .map((item) => {
+            const symbol = item.symbol!;
+            const info = marketInfo[symbol] ?? {
+              icon: "📊",
+              name: symbol,
+            };
 
-          return {
-            icon: info.icon,
-            symbol,
-            name: info.name,
-            price: String(item.price ?? "—"),
-            change: item.change ?? "—",
-            color: item.color ?? "text-gray-400",
-          };
-        });
+            return {
+              icon: info.icon,
+              symbol,
+              name: info.name,
+              price: String(item.price ?? "—"),
+              change: item.change ?? "—",
+              color: item.color ?? "text-gray-400",
+            };
+          });
 
         if (active) {
           setMarkets(formatted);
@@ -99,11 +96,11 @@ export default function MarketCards() {
 
   if (loading && markets.length === 0) {
     return (
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {[1, 2, 3, 4].map((item) => (
+      <div className="grid grid-cols-2 gap-4">
+        {Array.from({ length: 6 }).map((_, index) => (
           <div
-            key={item}
-            className="h-28 animate-pulse rounded-2xl border border-white/10 bg-white/[0.03]"
+            key={index}
+            className="h-40 animate-pulse rounded-2xl border border-[#C8A96B]/15 bg-[#1B1B1B]"
           />
         ))}
       </div>
@@ -112,10 +109,10 @@ export default function MarketCards() {
 
   if (markets.length === 0) {
     return (
-      <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
-        <p className="text-sm text-gray-400">
+      <div className="rounded-2xl border border-[#C8A96B]/20 bg-[#191815] p-6 text-center">
+        <p className="text-sm text-[#B8B2A6]">
           {error
-            ? "Unable to load market prices. Please try again."
+            ? "Unable to load market data. Please try again."
             : "Market data is currently unavailable."}
         </p>
       </div>
@@ -123,7 +120,7 @@ export default function MarketCards() {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {markets.map((item) => (
         <MarketCard
           key={item.symbol}

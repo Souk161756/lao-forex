@@ -10,6 +10,42 @@ type Props = {
   color: string;
 };
 
+function getMarketTheme(color: string, change: string) {
+  const value = `${color} ${change}`.toLowerCase();
+
+  if (
+    value.includes("red") ||
+    value.includes("rose") ||
+    value.includes("negative") ||
+    change.trim().startsWith("-")
+  ) {
+    return {
+      text: "text-rose-400",
+      dot: "bg-rose-400",
+      border: "border-rose-400/20",
+    };
+  }
+
+  if (
+    value.includes("green") ||
+    value.includes("emerald") ||
+    value.includes("positive") ||
+    change.trim().startsWith("+")
+  ) {
+    return {
+      text: "text-emerald-400",
+      dot: "bg-emerald-400",
+      border: "border-emerald-400/20",
+    };
+  }
+
+  return {
+    text: "text-[#D9BD80]",
+    dot: "bg-[#D9BD80]",
+    border: "border-[#C8A96B]/20",
+  };
+}
+
 export default function MarketCard({
   icon,
   symbol,
@@ -18,137 +54,138 @@ export default function MarketCard({
   change,
   color,
 }: Props) {
-  return (
-    <div className="
-      group relative min-w-0 overflow-hidden
-      rounded-2xl
-      border border-[#C8A96B]/20
-      bg-[#1B1B1B]
-      p-4
-      shadow-lg shadow-black/20
-      transition-all duration-300
-      hover:-translate-y-1
-      hover:border-[#C8A96B]/60
-      hover:shadow-[0_12px_35px_rgba(200,169,107,0.10)]
-    ">
+  const theme = getMarketTheme(color, change);
 
-      {/* GOLD DECORATION */}
-      <div className="
-        pointer-events-none absolute
-        -right-10 -top-10
-        h-28 w-28 rounded-full
-        bg-[#C8A96B]/5 blur-2xl
-        transition group-hover:bg-[#C8A96B]/10
-      " />
+  return (
+    <article
+      className="
+        group relative min-w-0 overflow-hidden
+        rounded-2xl
+        border border-[#C8A96B]/20
+        bg-gradient-to-br from-[#22211F] to-[#141414]
+        p-4 sm:p-5
+        shadow-[0_8px_30px_rgba(0,0,0,0.20)]
+        transition-all duration-300
+        hover:-translate-y-1
+        hover:border-[#C8A96B]/50
+        hover:shadow-[0_15px_40px_rgba(200,169,107,0.10)]
+      "
+    >
+      {/* DECORATIVE GLOW */}
+      <div
+        className="
+          pointer-events-none absolute
+          -right-12 -top-12
+          h-36 w-36 rounded-full
+          bg-[#C8A96B]/[0.07]
+          blur-3xl
+          transition-all duration-500
+          group-hover:bg-[#C8A96B]/[0.13]
+        "
+      />
+
+      {/* TOP GOLD LINE */}
+      <div
+        className="
+          absolute left-5 right-5 top-0
+          h-px
+          bg-gradient-to-r
+          from-transparent via-[#C8A96B]/60 to-transparent
+        "
+      />
 
       {/* HEADER */}
-      <div className="relative flex items-center gap-3">
-
-        <div className="
-          flex h-12 w-12 shrink-0
-          items-center justify-center
-          rounded-xl
-          border border-[#C8A96B]/20
-          bg-[#25221C]
-          text-3xl
-        ">
+      <div className="relative flex min-w-0 items-center gap-3">
+        <div
+          className="
+            flex h-11 w-11 shrink-0 items-center justify-center
+            rounded-xl
+            border border-[#C8A96B]/25
+            bg-[#C8A96B]/[0.07]
+            text-2xl
+          "
+        >
           {icon}
         </div>
 
-        <div className="min-w-0">
-
-          <div className="
-            truncate text-base font-bold
-            text-[#F5F2EB] sm:text-lg
-          ">
+        <div className="min-w-0 flex-1">
+          <h3 className="break-words text-base font-bold tracking-wide text-[#F5F2EB] sm:text-lg">
             {symbol}
-          </div>
+          </h3>
 
-          <div className="truncate text-sm text-[#A5A197]">
+          <p className="mt-0.5 break-words text-xs leading-relaxed text-[#A5A197] sm:text-sm">
             {name}
-          </div>
-
+          </p>
         </div>
 
+        <div className="shrink-0">
+          <span
+            className={`block h-2 w-2 rounded-full ${theme.dot}`}
+            title="Market data indicator"
+          />
+        </div>
       </div>
 
       {/* PRICE */}
       <div className="relative mt-6 min-w-0">
-
-        <div className="
-          truncate text-2xl font-black
-          tracking-tight tabular-nums
-          text-[#F5F2EB]
-          sm:text-3xl
-        ">
+        <p
+          className="
+            break-all
+            text-[clamp(1.35rem,2.2vw,2rem)]
+            font-bold tracking-tight
+            tabular-nums leading-tight
+            text-[#F8F5ED]
+          "
+        >
           {price}
-        </div>
+        </p>
 
-        <div
-          className="mt-2 text-sm font-bold tabular-nums sm:text-base"
-          style={{ color }}
-        >
-          {change}
-        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span
+            className={`
+              inline-flex items-center rounded-lg
+              border ${theme.border}
+              bg-white/[0.025]
+              px-2.5 py-1
+              text-sm font-semibold tabular-nums
+              ${theme.text}
+            `}
+          >
+            {change}
+          </span>
 
+          <span className="text-[10px] uppercase tracking-wider text-[#77736B]">
+            Change
+          </span>
+        </div>
       </div>
 
-      {/* CHART */}
-      <div className="
-        relative mt-5 flex h-16
-        items-center justify-center
-        overflow-hidden rounded-xl
-        border border-[#C8A96B]/10
-        bg-gradient-to-r
-        from-[#C8A96B]/5
-        via-[#C8A96B]/10
-        to-[#C8A96B]/5
-      ">
+      {/* BOTTOM INFORMATION */}
+      <div
+        className="
+          relative mt-6 flex items-center justify-between
+          border-t border-white/[0.07]
+          pt-3
+        "
+      >
+        <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#77736B]">
+          Market Watch
+        </span>
 
-        <svg
-          viewBox="0 0 300 50"
-          width="100%"
-          height="50"
-          preserveAspectRatio="none"
-          role="img"
-          aria-label={`${symbol} price movement`}
-        >
-
-          <polyline
-            fill="none"
-            stroke={color}
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            points="
-              0,40
-              30,38
-              60,32
-              90,30
-              120,28
-              150,18
-              180,20
-              210,12
-              240,8
-              270,10
-              300,5
-            "
-          />
-
-        </svg>
-
+        <span className="text-[10px] font-medium text-[#B8A77F]">
+          {symbol}
+        </span>
       </div>
 
-      {/* BOTTOM GOLD LINE */}
-      <div className="
-        absolute bottom-0 left-4 right-4
-        h-[1px]
-        bg-gradient-to-r
-        from-transparent
-        via-[#C8A96B]/30
-        to-transparent
-      " />
-
-    </div>
+      {/* BOTTOM GOLD ACCENT */}
+      <div
+        className="
+          absolute bottom-0 left-5 right-5
+          h-px
+          bg-gradient-to-r
+          from-transparent via-[#C8A96B]/40 to-transparent
+        "
+      />
+    </article>
   );
 }
